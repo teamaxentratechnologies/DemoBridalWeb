@@ -37,7 +37,9 @@ export function CustomCursor() {
       }
 
       setCursorLabel(null);
-      const interactive = target.closest('a, button, input, select, textarea, [role="button"]');
+      const interactive = target.closest(
+        'a, button, input, select, textarea, [role="button"]'
+      );
       setIsPointer(Boolean(interactive));
     };
 
@@ -58,7 +60,7 @@ export function CustomCursor() {
     <>
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border border-[#B08D57]/60 bg-[#FAF7F2]/5 backdrop-blur-[1px] transition-colors duration-200"
+        className="pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full border border-[#C8A464]/65 backdrop-blur-[1px]"
         style={{
           x: smoothX,
           y: smoothY,
@@ -66,22 +68,22 @@ export function CustomCursor() {
           translateY: '-50%',
         }}
         animate={{
-          width: cursorLabel ? 72 : isPointer ? 48 : 32,
-          height: cursorLabel ? 72 : isPointer ? 48 : 32,
+          width: cursorLabel ? 72 : isPointer ? 46 : 30,
+          height: cursorLabel ? 72 : isPointer ? 46 : 30,
           opacity: isVisible ? 1 : 0,
           backgroundColor: cursorLabel
-            ? 'rgba(26, 24, 22, 0.88)'
+            ? 'rgba(51, 13, 20, 0.9)'
             : isPointer
-              ? 'rgba(176, 141, 87, 0.14)'
-              : 'rgba(176, 141, 87, 0)',
+              ? 'rgba(200, 164, 100, 0.14)'
+              : 'rgba(200, 164, 100, 0)',
           borderColor: cursorLabel
-            ? 'rgba(212, 180, 131, 0.8)'
-            : 'rgba(176, 141, 87, 0.55)',
+            ? 'rgba(224, 195, 138, 0.85)'
+            : 'rgba(200, 164, 100, 0.6)',
         }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
         {cursorLabel && (
-          <span className="font-sans text-[11px] font-medium tracking-[0.1em] text-[#FAF7F2]">
+          <span className="font-sans text-[11px] font-medium tracking-[0.1em] text-[#FBF7F0]">
             {cursorLabel}
           </span>
         )}
@@ -89,7 +91,7 @@ export function CustomCursor() {
 
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[91] h-1.5 w-1.5 rounded-full bg-[#B08D57]"
+        className="pointer-events-none fixed left-0 top-0 z-[91] h-1.5 w-1.5 rounded-full bg-[#C8A464]"
         style={{
           x: mouseX,
           y: mouseY,

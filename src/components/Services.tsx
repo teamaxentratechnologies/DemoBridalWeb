@@ -14,40 +14,38 @@ export function Services({ onSelectService }: ServicesProps) {
   return (
     <section
       id="services"
-      className="relative bg-[#F3EDE3] py-24 text-[#1A1816] sm:py-32 lg:py-36"
+      className="relative bg-[#F5EFE4] py-24 text-[#231712] sm:py-32 lg:py-36"
     >
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8 lg:px-12">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-[#1A1816]/12 pb-12 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#231712]/12 pb-12 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
             <Reveal>
               <div className="mb-5 flex items-center gap-4">
-                <span className="h-px w-8 bg-[#B08D57]" aria-hidden="true" />
-                <p className="text-xs font-medium tracking-[0.2em] text-[#8A6A3B]">
-                  Bespoke Services
+                <span className="h-px w-8 bg-[#8C682F]" aria-hidden="true" />
+                <p className="text-xs font-medium tracking-[0.2em] text-[#8C682F]">
+                  Bridal Makeup Services
                 </p>
               </div>
             </Reveal>
             <SplitHeadline
-              lines={['Curated Artistry for', 'Every Celebration.']}
-              className="font-serif text-[clamp(2.35rem,4.5vw,3.9rem)] font-normal leading-[1.06] text-[#1A1816]"
+              lines={['Crafted Services for', 'Every Ritual.']}
+              className="font-serif text-[clamp(2.35rem,4.5vw,3.9rem)] font-normal leading-[1.06] text-[#231712]"
             />
           </div>
 
-          <Reveal delay={0.15} className="max-w-sm">
-            <p className="text-sm leading-[1.75] text-[#5C544B]">
-              From intimate engagement mornings to multi-day palace weddings, every service
-              is individually tailored to skin texture, attire, and ceremony lighting.
+          <Reveal delay={0.14} className="max-w-sm">
+            <p className="text-sm leading-[1.78] text-[#5C483E]">
+              From authentic regional muhurat styling to humidity-proof airbrush and
+              family group bookings, every appointment is calm and unhurried.
             </p>
           </Reveal>
         </div>
 
-        {/* Desktop Editorial Interactive Split: Sticky Preview + 10 Service Rows */}
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Sticky Editorial Showcase Card */}
           <div className="hidden lg:col-span-5 lg:block">
             <div className="sticky top-28">
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#E8DECE]">
+              <div className="relative aspect-[3/4] overflow-hidden bg-[#EDE2D2]">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeService.id}
@@ -63,7 +61,7 @@ export function Services({ onSelectService }: ServicesProps) {
                 </AnimatePresence>
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1A1816]/85 via-[#1A1816]/15 to-transparent"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#21090E]/88 via-[#21090E]/18 to-transparent"
                 />
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -72,34 +70,26 @@ export function Services({ onSelectService }: ServicesProps) {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -8 }}
                     transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                    className="absolute inset-x-0 bottom-0 p-7 text-[#FAF7F2]"
+                    className="absolute inset-x-0 bottom-0 p-7 text-[#FBF7F0]"
                   >
-                    <p className="text-xs tracking-[0.14em] text-[#D4B483]">
+                    <p className="text-xs tracking-[0.14em] text-[#E0C38A]">
                       {activeService.index} · {activeService.category}
                     </p>
                     <h3 className="mt-2 font-serif text-3xl font-normal">
                       {activeService.name}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#FAF7F2]/82">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#FBF7F0]/84">
                       {activeService.description}
                     </p>
-                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#FAF7F2]/75">
-                      {activeService.highlights.map((h, i) => (
-                        <span key={h}>
-                          {i > 0 && <span className="mr-4 text-[#D4B483]">·</span>}
-                          {h}
-                        </span>
-                      ))}
-                    </div>
                   </motion.div>
                 </AnimatePresence>
               </div>
             </div>
           </div>
 
-          {/* Interactive 10-Service Editorial Index */}
+          {/* Interactive Service Rows */}
           <div className="lg:col-span-7">
-            <div className="divide-y divide-[#1A1816]/12 border-b border-[#1A1816]/12">
+            <div className="divide-y divide-[#231712]/12 border-b border-[#231712]/12">
               {SERVICES.map((service) => {
                 const isActive = activeService.id === service.id;
                 return (
@@ -121,22 +111,22 @@ export function Services({ onSelectService }: ServicesProps) {
                       <div className="flex items-baseline gap-5">
                         <span
                           className={`font-serif text-lg tabular-nums transition-colors ${
-                            isActive ? 'text-[#8A6A3B]' : 'text-[#5C544B]/60'
+                            isActive ? 'text-[#8C682F]' : 'text-[#5C483E]/60'
                           }`}
                         >
                           {service.index}
                         </span>
                         <div>
                           <h3
-                            className={`font-serif text-2xl font-normal transition-colors sm:text-[1.9rem] ${
+                            className={`font-serif text-2xl font-normal transition-colors sm:text-[1.85rem] ${
                               isActive
-                                ? 'text-[#1A1816]'
-                                : 'text-[#1A1816]/80 group-hover:text-[#1A1816]'
+                                ? 'text-[#4A141E]'
+                                : 'text-[#231712]/85 group-hover:text-[#4A141E]'
                             }`}
                           >
                             {service.name}
                           </h3>
-                          <p className="mt-1 text-xs tracking-[0.06em] text-[#5C544B]">
+                          <p className="mt-1 text-xs tracking-[0.06em] text-[#5C483E]">
                             {service.category}
                             <span className="mx-2" aria-hidden="true">
                               ·
@@ -156,7 +146,7 @@ export function Services({ onSelectService }: ServicesProps) {
                           e.stopPropagation();
                           onSelectService(service.name);
                         }}
-                        className="inline-flex shrink-0 items-center gap-1.5 border border-[#1A1816]/20 px-3.5 py-2 text-xs font-medium tracking-[0.08em] text-[#1A1816] transition-all duration-200 hover:border-[#1A1816] hover:bg-[#1A1816] hover:text-[#FAF7F2]"
+                        className="inline-flex shrink-0 items-center gap-1.5 border border-[#4A141E]/28 px-3.5 py-2 text-xs font-medium tracking-[0.08em] text-[#4A141E] transition-all duration-200 hover:border-[#4A141E] hover:bg-[#4A141E] hover:text-[#FBF7F0]"
                         aria-label={`Enquire about ${service.name}`}
                       >
                         <span className="hidden sm:inline">Enquire</span>
@@ -164,7 +154,6 @@ export function Services({ onSelectService }: ServicesProps) {
                       </button>
                     </div>
 
-                    {/* Smooth expandable details (always visible on active row on mobile, and clean desktop copy) */}
                     <div
                       className={`grid overflow-hidden transition-all duration-300 ease-out ${
                         isActive
@@ -173,7 +162,7 @@ export function Services({ onSelectService }: ServicesProps) {
                       }`}
                     >
                       <div className="overflow-hidden pl-9 sm:pl-11">
-                        <div className="mb-4 aspect-[4/3] overflow-hidden bg-[#E8DECE] lg:hidden">
+                        <div className="mb-4 aspect-[4/3] overflow-hidden bg-[#EDE2D2] lg:hidden">
                           <img
                             src={service.image}
                             alt={service.name}
@@ -182,10 +171,10 @@ export function Services({ onSelectService }: ServicesProps) {
                             className={`h-full w-full object-cover ${service.imageClass || 'object-top'}`}
                           />
                         </div>
-                        <p className="max-w-xl text-sm leading-[1.7] text-[#4C453D]">
+                        <p className="max-w-xl text-sm leading-[1.7] text-[#4A3830]">
                           {service.description}
                         </p>
-                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8A6A3B]">
+                        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#8C682F]">
                           {service.highlights.map((h) => (
                             <span key={h}>· {h}</span>
                           ))}

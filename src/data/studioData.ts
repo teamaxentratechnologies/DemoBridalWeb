@@ -1,20 +1,31 @@
+// Central configurable assets & business data for Aurelia Bridal Atelier.
+// Update phone numbers, email, studio addresses, and social URLs here.
+
 export const STUDIO_IMAGES = {
-  heroBridal: '/src/assets/images/hero_bridal_editorial_1798480466809.jpg',
+  // Newly generated authentic regional Indian bridal collection
+  heroIndian: '/src/assets/images/hero_indian_bridal_1798484144212.jpg',
+  maharashtrian: '/src/assets/images/maharashtrian_bride_1798484147851.jpg',
+  northIndian: '/src/assets/images/north_indian_bride_1798484147399.jpg',
+  southIndian: '/src/assets/images/traditional_bridal_look_1798480464870.jpg',
+  gujarati: '/src/assets/images/gujarati_bride_1798484147910.jpg',
+  punjabi: '/src/assets/images/punjabi_bride_1798484148525.jpg',
+  bengali: '/src/assets/images/bengali_bride_1798484148862.jpg',
+  // Supporting craft & transformation assets
   artistPortrait: '/src/assets/images/artist_portrait_1798480466720.jpg',
-  traditionalBridal: '/src/assets/images/traditional_bridal_look_1798480464870.jpg',
-  modernEditorial: '/src/assets/images/modern_editorial_glam_1798480467132.jpg',
+  receptionGlam: '/src/assets/images/modern_editorial_glam_1798480467132.jpg',
   beforeNatural: '/src/assets/images/bridal_before_natural_1798480467932.jpg',
   afterGlam: '/src/assets/images/bridal_after_glam_1798480468052.jpg',
 } as const;
 
 export const STUDIO_CONTACT = {
-  brandName: 'Aurelia Atelier',
+  brandName: 'Aurelia Bridal Atelier',
+  shortBrand: 'Aurelia Bridal',
   artistName: 'Ananya Deshmukh',
-  title: 'Founder & Lead Bridal Makeup Artist',
+  title: 'Founder & Senior Indian Bridal Makeup Artist',
   whatsappNumber: '919820411890',
   displayPhone: '+91 98204 11890',
-  email: 'concierge@aureliaatelier.studio',
-  instagramHandle: '@aurelia.atelier',
+  email: 'concierge@aureliabridal.in',
+  instagramHandle: '@aureliabridal.in',
   instagramUrl: 'https://instagram.com',
   pinterestUrl: 'https://pinterest.com',
   youtubeUrl: 'https://youtube.com',
@@ -28,22 +39,327 @@ export const STUDIO_CONTACT = {
       mapsUrl: 'https://maps.google.com/?q=Pali+Hill+Bandra+West+Mumbai',
     },
     {
-      id: 'dubai',
-      city: 'Dubai Seasonal Suite',
-      address: 'Al Wasl Road, Villa 18, Jumeirah 2, Dubai, UAE',
-      hours: 'Select Bridal Weeks · Private Bookings Only',
-      coordinates: '25.1972° N, 55.2504° E',
-      mapsUrl: 'https://maps.google.com/?q=Jumeirah+2+Dubai',
+      id: 'pune',
+      city: 'Pune Bridal Suite',
+      address: 'Lane 7, Koregaon Park, Pune 411001',
+      hours: 'Wednesdays & Select Bridal Weeks · Private Trials',
+      coordinates: '18.5362° N, 73.8940° E',
+      mapsUrl: 'https://maps.google.com/?q=Koregaon+Park+Pune',
+    },
+    {
+      id: 'udaipur',
+      city: 'Destination Desk',
+      address: 'Udaipur · Jaipur · Goa · Delhi · Dubai · Worldwide',
+      hours: 'Available for multi-day heritage & palace weddings',
+      coordinates: '24.5854° N, 73.7125° E',
+      mapsUrl: 'https://maps.google.com/?q=Lake+Pichola+Udaipur',
     },
   ],
 } as const;
 
 export const STUDIO_STATS = [
-  { value: 11, suffix: '+', label: 'Years of Artistry', detail: 'International bridal & editorial practice' },
-  { value: 680, suffix: '+', label: 'Brides Styled', detail: 'Across Mumbai, Udaipur, Dubai & Europe' },
-  { value: 1450, suffix: '+', label: 'Completed Makeovers', detail: 'Weddings, receptions & runway campaigns' },
-  { value: 14, suffix: '', label: 'Global Destinations', detail: 'Palace, coastal & vineyard ceremonies' },
+  {
+    value: 12,
+    suffix: '+',
+    label: 'Years of Heritage Artistry',
+    detail: 'Dedicated to Indian bridal & regional traditions',
+  },
+  {
+    value: 750,
+    suffix: '+',
+    label: 'Indian Brides Styled',
+    detail: 'Across Maharashtra, Rajasthan, Gujarat, Punjab & Bengal',
+  },
+  {
+    value: 6,
+    suffix: '',
+    label: 'Regional Traditions Mastered',
+    detail: 'Authentic draping, jewellery & undertone expertise',
+  },
+  {
+    value: 18,
+    suffix: '',
+    label: 'Destination Wedding Cities',
+    detail: 'Udaipur, Jaipur, Goa, Chennai, Kolkata & Dubai',
+  },
 ] as const;
+
+export interface RegionalBridalCategory {
+  id: string;
+  index: string;
+  region: string;
+  name: string;
+  shortLabel: string;
+  tagline: string;
+  description: string;
+  image: string;
+  imageClass?: string;
+  outfitNotes: string;
+  jewelleryNotes: string;
+  makeupFinish: string;
+  highlights: string[];
+  swatches: { name: string; hex: string }[];
+}
+
+export const REGIONAL_BRIDAL_CATEGORIES: RegionalBridalCategory[] = [
+  {
+    id: 'maharashtrian',
+    index: '01',
+    region: 'Maharashtra',
+    name: 'Maharashtrian Bridal Makeup',
+    shortLabel: 'Maharashtrian',
+    tagline: 'Nauvari & Paithani silk · Mundavalya · Chandrakor bindi · Pearl Nath',
+    description:
+      'Rooted in Maratha royal poise, our Maharashtrian bridal aesthetic celebrates luminous warm skin paired with delicate pearl Mundavalya draping, an exact crescent chandrakor bindi, traditional pearl Nath placement, and fresh mogra gajra woven around classic ambada buns.',
+    image: STUDIO_IMAGES.maharashtrian,
+    imageClass: 'object-top',
+    outfitNotes: 'Traditional emerald, maroon & antique-gold Nauvari and Paithani silk sarees',
+    jewelleryNotes: 'Mundavalya, Brahmani/Peshwai Nath, Kolhapuri Saaj, Thushi & green chooda',
+    makeupFinish: 'Fresh dewy satin skin crafted for early-morning muhurat sunlight',
+    highlights: [
+      'Authentic Nauvari & Paithani pleat draping',
+      'Hand-drawn crescent chandrakor bindi',
+      'Classic ambada bun with layered mogra gajra',
+    ],
+    swatches: [
+      { name: 'Paithani Emerald', hex: '#1E5338' },
+      { name: 'Antique Gold', hex: '#C8A464' },
+      { name: 'Rosewood', hex: '#9D615B' },
+      { name: 'Kumkum Maroon', hex: '#631D28' },
+    ],
+  },
+  {
+    id: 'north-indian',
+    index: '02',
+    region: 'North India',
+    name: 'North Indian Bridal Makeup',
+    shortLabel: 'North Indian',
+    tagline: 'Crimson & pastel lehengas · Kundan & Polki heirloom sets · Regal veils',
+    description:
+      'Balanced for grand palace pheras and double-dupatta lehenga silhouettes. We harmonize luminous wheatish and golden skin undertones with soft-smokey bronze eyes, balanced Kundan and Polki framing, and velvety muted rose or royal crimson lips.',
+    image: STUDIO_IMAGES.northIndian,
+    imageClass: 'object-top',
+    outfitNotes: 'Deep maroon velvet, heritage crimson zardozi & pastel blush bridal lehengas',
+    jewelleryNotes: 'Polki & Kundan chokers, chandbalis, statement maang tikka & bridal nath',
+    makeupFinish: 'Velvet-luminous HD & humidity-resistant airbrush for 16-hour pheras',
+    highlights: [
+      'Double-dupatta veil & maang tikka balancing',
+      'Custom bronze-kohl sculpted eye depth',
+      'Tear-proof & camera-flash calibrated base',
+    ],
+    swatches: [
+      { name: 'Royal Maroon', hex: '#591620' },
+      { name: 'Zardozi Gold', hex: '#C9A15C' },
+      { name: 'Warm Bronze', hex: '#8B5E42' },
+      { name: 'Muted Rose', hex: '#A85F61' },
+    ],
+  },
+  {
+    id: 'south-indian',
+    index: '03',
+    region: 'South India',
+    name: 'South Indian Bridal Makeup',
+    shortLabel: 'South Indian',
+    tagline: 'Kanjeevaram silk · Antique temple jewellery · Classical gajra styling',
+    description:
+      'Designed around the rich sheen of pure Kanjeevaram weaves and sacred temple gold. Expect breathable, sweat-proof second-skin radiance engineered for coastal humidity, crisp expressive eye lining, soft rose-mauve lips, and intricate jasmine-laden braids or buns.',
+    image: STUDIO_IMAGES.southIndian,
+    imageClass: 'object-top',
+    outfitNotes: 'Handloom Kanjeevaram, Kasavu ivory-gold & pattu bridal sarees',
+    jewelleryNotes: 'Antique matte gold Lakshmi haram, jhumkas, vanki & netti chutti',
+    makeupFinish: 'Sweat-proof soft satin complexion tuned for warm temple lighting',
+    highlights: [
+      'Precision Kanjeevaram saree box-pleat draping',
+      'Expressive kohl & antique-gold lid illumination',
+      'Traditional flower jadai & dense mogra styling',
+    ],
+    swatches: [
+      { name: 'Ivory Kanjeevaram', hex: '#EDE2CE' },
+      { name: 'Temple Gold', hex: '#C39A4E' },
+      { name: 'Dusty Rose', hex: '#A97875' },
+      { name: 'Deep Espresso', hex: '#3A2820' },
+    ],
+  },
+  {
+    id: 'gujarati',
+    index: '04',
+    region: 'Gujarat',
+    name: 'Gujarati Bridal Makeup',
+    shortLabel: 'Gujarati',
+    tagline: 'Panetar & Gharchola drapes · Seedha pallu · Pearl & Kundan artistry',
+    description:
+      'Honoring the luminous warmth of ivory-and-crimson Panetar and Gharchola heirloom weaves. We pair soft glowing undertones with delicate champagne eye sheen, refined terracotta-rose lips, and secure Gujarati seedha pallu pleating that moves gracefully through every ritual.',
+    image: STUDIO_IMAGES.gujarati,
+    imageClass: 'object-top',
+    outfitNotes: 'Ivory, crimson & gold Panetar silk and bandhani Gharchola sarees',
+    jewelleryNotes: 'Layered Kundan-pearl haar, matha patti, hathphool & classic red-gold bindi',
+    makeupFinish: 'Radiant soft-focus cream-to-powder finish built for warm festivities',
+    highlights: [
+      'Traditional Gujarati seedha pallu precision',
+      'Warm daylight-balanced undertone blending',
+      'Lightweight floral chignon & pearl pinning',
+    ],
+    swatches: [
+      { name: 'Panetar Ivory', hex: '#F2E8D8' },
+      { name: 'Sindoor Red', hex: '#8E2326' },
+      { name: 'Terracotta Rose', hex: '#BA7E6E' },
+      { name: 'Antique Pearl', hex: '#E1D2B8' },
+    ],
+  },
+  {
+    id: 'punjabi',
+    index: '05',
+    region: 'Punjab',
+    name: 'Punjabi Bridal Makeup',
+    shortLabel: 'Punjabi',
+    tagline: 'Couture lehengas · Crimson Chooda & gold Kalire · Romantic chandelier glow',
+    description:
+      'Radiant, joyful glamour tailored for Anand Karaj mornings and opulent evening receptions. Whether dressed in pastel rose or regal wine velvet, we sculpt lifted cheekbones, luminous bronze eyes, and soft hydrated lips that complement glistening Chooda and gold Kalire.',
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-top',
+    outfitNotes: 'Blush-maroon zardozi, pastel champagne & royal crimson Punjabi lehengas',
+    jewelleryNotes: 'Traditional red-ivory Chooda, gold Kalire, layered Polki & statement tikka',
+    makeupFinish: 'Glowing glass-satin HD complexion with long-wear evening radiance',
+    highlights: [
+      'Balanced glamour for blush & maroon palettes',
+      'Head-veil pin security for Anand Karaj & pheras',
+      'Chandelier-proof champagne highlighter placement',
+    ],
+    swatches: [
+      { name: 'Blush Mauve', hex: '#C79B9A' },
+      { name: 'Chooda Crimson', hex: '#7A1C24' },
+      { name: 'Champagne Dust', hex: '#DFC38D' },
+      { name: 'Emerald Accent', hex: '#285441' },
+    ],
+  },
+  {
+    id: 'bengali',
+    index: '06',
+    region: 'Bengal',
+    name: 'Bengali Bridal Makeup',
+    shortLabel: 'Bengali',
+    tagline: 'Red-ivory Banarasi · Shola Mukut · Hand-painted chandana kolka & alta',
+    description:
+      'Poetic artistry rooted in Kolkata heritage. Our Bengali bridal signature elevates iconic kohl-rimmed almond eyes, hand-painted white and red chandana kolka motifs, secure Shola Mukut crowning, luminous golden skin, and delicate alta detailing along fingertips.',
+    image: STUDIO_IMAGES.bengali,
+    imageClass: 'object-top',
+    outfitNotes: 'Handwoven red-and-gold Banarasi silk and ivory-bordered Baluchari sarees',
+    jewelleryNotes: 'Carved white Shola Mukut, gold sitahar, shakha-pola bangles & delicate nath',
+    makeupFinish: 'Golden-ivory satin base with expressive smudge-proof classic kohl',
+    highlights: [
+      'Custom fine-brush chandana kolka forehead art',
+      'Invisible grip securing for Shola Mukut & veil',
+      'Rich kohl-defined almond eye symmetry',
+    ],
+    swatches: [
+      { name: 'Banarasi Crimson', hex: '#9A1F24' },
+      { name: 'Shola Ivory', hex: '#F7F2E7' },
+      { name: 'Alta Vermilion', hex: '#B82D2A' },
+      { name: 'Heritage Gold', hex: '#D1A64E' },
+    ],
+  },
+];
+
+export interface WeddingFunctionItem {
+  id: string;
+  label: string;
+  timeOfDay: string;
+  headline: string;
+  description: string;
+  outfitDirection: string;
+  jewelleryDirection: string;
+  makeupDirection: string;
+  duration: string;
+  image: string;
+  imageClass?: string;
+}
+
+export const WEDDING_FUNCTIONS: WeddingFunctionItem[] = [
+  {
+    id: 'engagement',
+    label: 'Engagement',
+    timeOfDay: 'Evening · Cocktail Hour',
+    headline: 'Soft-Focus Romance for the Ring Ceremony',
+    description:
+      'Refined champagne-rose shimmer, lifted brows, and velvet nude lips that feel effortlessly modern while harmonizing with pastel gowns, Indo-western drapes, and diamond solitaires.',
+    outfitDirection: 'Pastel lehengas, ivory tissue sarees & crystal-draped gowns',
+    jewelleryDirection: 'Polki, uncut diamond chokers & delicate drop earrings',
+    makeupDirection: 'Translucent luminous HD base with soft rose-champagne lids',
+    duration: '2 Hours',
+    image: STUDIO_IMAGES.receptionGlam,
+    imageClass: 'object-center',
+  },
+  {
+    id: 'haldi',
+    label: 'Haldi',
+    timeOfDay: 'Morning · Open Courtyard',
+    headline: 'Sun-Kissed Dewy Freshness',
+    description:
+      'Breathable, water-resistant skin prep designed to glow through turmeric blessings, marigold showers, and bright morning sun without ever turning patchy or heavy.',
+    outfitDirection: 'Marigold yellow, ivory cotton-silk & mirror-work shararas',
+    jewelleryDirection: 'Fresh floral gajra, seashell tassels & pearl studs',
+    makeupDirection: 'Ultra-light waterproof tint, cream blush & sheer lip balm',
+    duration: '75 Minutes',
+    image: STUDIO_IMAGES.gujarati,
+    imageClass: 'object-[50%_18%] brightness-[1.04] saturate-[1.06]',
+  },
+  {
+    id: 'mehendi',
+    label: 'Mehendi',
+    timeOfDay: 'Afternoon · Garden Soirée',
+    headline: 'Playful Botanical Warmth & Fresh Glow',
+    description:
+      'Luminous warm peach undertones, feathery natural brows, and fluttery individual lashes calibrated for vibrant courtyard photography, dancing, and hours of henna artistry.',
+    outfitDirection: 'Emerald, sage, lime organza & colorful bandhani silhouettes',
+    jewelleryDirection: 'Floral haathphool, pastel jhumkas & antique gold bangles',
+    makeupDirection: 'Airy dewy skin, warm apricot cheeks & long-wear satin stain',
+    duration: '90 Minutes',
+    image: STUDIO_IMAGES.maharashtrian,
+    imageClass: 'object-[50%_16%] brightness-[1.02]',
+  },
+  {
+    id: 'sangeet',
+    label: 'Sangeet',
+    timeOfDay: 'Night · Dance Floor & Stage',
+    headline: 'High-Impact Shimmer & Stage Precision',
+    description:
+      'Sweat-locked, sculpted evening glamour engineered for spotlight stages and nonstop dancing — combining softly smoked bronze eyes, crisp lashes, and sculpted cheekbone light.',
+    outfitDirection: 'Mirror-work lehengas, wine velvet & metallic cocktail drapes',
+    jewelleryDirection: 'Statement diamond drops, cuffs & sleek sleeked-back hair',
+    makeupDirection: 'Transfer-proof airbrush glow with bronze-champagne shimmer',
+    duration: '2 Hours',
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-[50%_20%] contrast-[1.04]',
+  },
+  {
+    id: 'wedding',
+    label: 'Wedding Ceremony',
+    timeOfDay: 'Muhurat · Pheras',
+    headline: 'Timeless Regional Bridal Perfection',
+    description:
+      'Your centerpiece ceremony look — honoring every regional ornament, veil pin, bindi, and heirloom saree weave while keeping your natural Indian skin luminous for sixteen uninterrupted hours.',
+    outfitDirection: 'Nauvari, Kanjeevaram, Panetar, Banarasi & crimson velvet lehengas',
+    jewelleryDirection: 'Heirloom temple gold, Polki, Kundan, Mundavalya or Shola Mukut',
+    makeupDirection: 'Tear-proof HD / airbrush velvet complexion tailored to your tradition',
+    duration: '3 Hours',
+    image: STUDIO_IMAGES.heroIndian,
+    imageClass: 'object-[72%_20%]',
+  },
+  {
+    id: 'reception',
+    label: 'Reception',
+    timeOfDay: 'Night · Grand Ballroom',
+    headline: 'Candlelight Elegance & Modern Couture',
+    description:
+      'A dramatic yet poised transition from ceremony tradition to regal evening couture — sleek Hollywood waves or Parisian chignons paired with deep espresso eyes and velvety rose-mauve lips.',
+    outfitDirection: 'Champagne Banarasi, deep wine velvet & ivory sequin gowns',
+    jewelleryDirection: 'Layered emerald-diamond necklaces & sculptural earrings',
+    makeupDirection: 'Ballroom-calibrated luminous finish with zero strobe flashback',
+    duration: '2.5 Hours',
+    image: STUDIO_IMAGES.afterGlam,
+    imageClass: 'object-top',
+  },
+];
 
 export interface ServiceItem {
   id: string;
@@ -60,154 +376,130 @@ export interface ServiceItem {
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'bridal-makeup',
+    id: 'regional-bridal',
     index: '01',
-    name: 'Bridal Makeup',
-    category: 'Signature Couture',
+    name: 'Signature Regional Bridal Makeup',
+    category: 'Muhurat Couture',
     duration: '3 Hours',
     investment: 'Custom Proposal',
     description:
-      'Our flagship bridal service combining luxury skin preparation, weightless micro-concealing, and harmonious tonal sculpting tailored to your attire, jewelry, and wedding lighting.',
-    highlights: ['Bespoke skin barrier prep', 'Individual lash architecture', 'Touch-up kit included'],
-    image: STUDIO_IMAGES.traditionalBridal,
+      'End-to-end styling for Maharashtrian, North Indian, South Indian, Gujarati, Punjabi, and Bengali brides — honoring authentic jewellery, regional drapes, bindis, and skin luminosity.',
+    highlights: ['Undertone-calibrated Indian shades', 'Jewellery & veil balancing', 'Personal touch-up kit'],
+    image: STUDIO_IMAGES.maharashtrian,
     imageClass: 'object-top',
   },
   {
-    id: 'hd-bridal-makeup',
+    id: 'hd-bridal',
     index: '02',
     name: 'HD Bridal Makeup',
-    category: 'Camera Precision',
+    category: '4K Camera Precision',
     duration: '3 Hours',
     investment: 'Custom Proposal',
     description:
-      'Ultra-refined light-diffusing formulations engineered to look skin-like in person and impeccably luminous under 4K cinema lenses and high-flash editorial photography.',
-    highlights: ['4K lens-ready micro-finish', 'Breathable 16-hour wear', 'Soft velvet dimension'],
+      'Light-diffusing luxury cream formulations built to look like radiant real skin in person and completely seamless under 4K cinema lenses and candid wedding flash.',
+    highlights: ['Zero flashback under flash', 'Breathable 16-hour wear', 'Skin-like velvet depth'],
+    image: STUDIO_IMAGES.northIndian,
+    imageClass: 'object-top',
+  },
+  {
+    id: 'airbrush-bridal',
+    index: '03',
+    name: 'Waterproof Airbrush Makeup',
+    category: 'Humidity & Tear Proof',
+    duration: '2.5 Hours',
+    investment: 'Custom Proposal',
+    description:
+      'Fine micro-atomized silicone-mist coverage ideal for coastal Goa, Chennai, and Udaipur summer weddings where sweat-proof longevity meets whisper-thin comfort.',
+    highlights: ['Tear & humidity resistant', 'Zero-transfer longevity', 'Seamless matte-luminous glow'],
+    image: STUDIO_IMAGES.southIndian,
+    imageClass: 'object-top',
+  },
+  {
+    id: 'pre-wedding',
+    index: '04',
+    name: 'Haldi, Mehendi & Sangeet Glam',
+    category: 'Pre-Wedding Functions',
+    duration: '75–120 Minutes',
+    investment: 'By Enquiry',
+    description:
+      'Distinct curated looks for each wedding celebration so your photographs evolve seamlessly from sunlit Haldi freshness to high-energy Sangeet stage glamour.',
+    highlights: ['Function-matched lighting test', 'Quick look transitions', 'Sweat-proof dance hold'],
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-top',
+  },
+  {
+    id: 'reception-glam',
+    index: '05',
+    name: 'Reception & Engagement Makeup',
+    category: 'Evening Couture',
+    duration: '2–2.5 Hours',
+    investment: 'By Enquiry',
+    description:
+      'Elevated modern glamour featuring sleek sculpted waves, smoldering espresso eyes, and luminous glass highlights crafted for candlelit ballrooms and diamond jewellery.',
+    highlights: ['Candlelight shimmer balance', 'Custom satin lip blend', 'Hollywood wave & chignon prep'],
     image: STUDIO_IMAGES.afterGlam,
     imageClass: 'object-top',
   },
   {
-    id: 'airbrush-makeup',
-    index: '03',
-    name: 'Airbrush Makeup',
-    category: 'Silicone-Mist Finish',
-    duration: '2.5 Hours',
-    investment: 'Custom Proposal',
-    description:
-      'Micro-atomized waterproof pigment diffused in gossamer layers for outdoor ceremonies, humid coastal destinations, and brides seeking effortless second-skin perfection.',
-    highlights: ['Humidity & tear resistant', 'Zero-transfer longevity', 'Seamless porcelain glow'],
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center',
-  },
-  {
-    id: 'engagement-makeup',
-    index: '04',
-    name: 'Engagement Makeup',
-    category: 'Romantic Glow',
-    duration: '2 Hours',
-    investment: 'By Enquiry',
-    description:
-      'Soft-focus luminosity paired with champagne-rose accents, brushed brows, and delicate blush placement designed to celebrate your ring ceremony with understated romance.',
-    highlights: ['Daylight-calibrated tones', 'Custom lip blend', 'Soft radiant sculpting'],
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[78%_20%]',
-  },
-  {
-    id: 'reception-makeup',
-    index: '05',
-    name: 'Reception Makeup',
-    category: 'Evening Glamour',
-    duration: '2.5 Hours',
-    investment: 'By Enquiry',
-    description:
-      'Architectural warmth, smoldering espresso-and-gold eyes, and luminous glass highlights crafted to shimmer effortlessly beneath chandelier and candlelight ballrooms.',
-    highlights: ['Candlelight shimmer balance', 'Long-wear satin lip', 'Sculpted cheekbone finish'],
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-[50%_28%] brightness-[0.94] contrast-[1.06]',
-  },
-  {
-    id: 'party-makeup',
+    id: 'hairstyling-gajra',
     index: '06',
-    name: 'Party Makeup',
-    category: 'Guest & Family',
-    duration: '90 Minutes',
-    investment: 'By Enquiry',
-    description:
-      'Elevated, fresh-faced occasion glamour for mothers of the bride, sisters, bridesmaids, and black-tie gala guests seeking timeless elegance without heaviness.',
-    highlights: ['Fresh luminous base', 'Coordinated event styling', 'Fast team turnaround'],
-    image: STUDIO_IMAGES.afterGlam,
-    imageClass: 'object-[50%_25%] saturate-[0.9]',
-  },
-  {
-    id: 'editorial-makeup',
-    index: '07',
-    name: 'Fashion & Editorial Makeup',
-    category: 'Campaign & Couture',
-    duration: 'Half / Full Day',
-    investment: 'Day Rate',
-    description:
-      'Conceptual beauty direction for luxury bridal lookbooks, magazine covers, designer campaigns, and celebrity red-carpet appearances worldwide.',
-    highlights: ['Moodboard collaboration', 'On-set look changes', 'International shoot kits'],
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center grayscale contrast-[1.08]',
-  },
-  {
-    id: 'pre-wedding-makeup',
-    index: '08',
-    name: 'Pre-Wedding Makeup',
-    category: 'Sangeet · Mehendi · Shoots',
-    duration: '2 Hours',
-    investment: 'By Enquiry',
-    description:
-      'Sun-kissed dewy artistry built for golden-hour pre-wedding portraits, sunlit courtyard Mehendis, and high-energy cocktail or Sangeet celebrations.',
-    highlights: ['Outdoor sun-test finish', 'Multiple look transitions', 'Sweat-proof setting veil'],
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[72%_18%] saturate-[1.05]',
-  },
-  {
-    id: 'hairstyling',
-    index: '09',
-    name: 'Hairstyling',
-    category: 'Editorial Hair Design',
+    name: 'Bridal Hairstyling & Floral Gajra',
+    category: 'Hair Architecture',
     duration: '60–90 Minutes',
     investment: 'By Enquiry',
     description:
-      'From sleek Parisian chignons and sculpted Hollywood waves to intricate floral bridal buns engineered to stay weightless and secure through every dance and veil change.',
-    highlights: ['Fresh floral integration', 'Seamless extensions blend', 'Humidity-locked hold'],
-    image: STUDIO_IMAGES.traditionalBridal,
-    imageClass: 'object-[50%_15%] scale-[1.05]',
+      'Classic Maharashtrian ambada buns, dense South Indian jasmine jadai braids, sculpted Hollywood waves, and seamless hair extension blending engineered to stay weightless.',
+    highlights: ['Fresh mogra & rose layering', 'Extension & tikka locking', 'Wind & humidity hold'],
+    image: STUDIO_IMAGES.bengali,
+    imageClass: 'object-top',
   },
   {
     id: 'draping-styling',
-    index: '10',
-    name: 'Draping & Complete Bridal Styling',
-    category: 'Finishing Atelier',
+    index: '07',
+    name: 'Nauvari, Kanjeevaram & Lehenga Draping',
+    category: 'Heritage Finishing',
     duration: '45–60 Minutes',
     investment: 'By Enquiry',
     description:
-      'Precision saree, lehenga dupatta, and couture veil draping paired with heirloom jewelry placement, ensuring balanced proportions and effortless movement.',
-    highlights: ['Couture pleat precision', 'Secure veil & jewelry pinwork', 'Final portrait silhouette check'],
-    image: STUDIO_IMAGES.artistPortrait,
-    imageClass: 'object-[50%_22%]',
+      'Precision saree and double-dupatta draping across regional styles including Nauvari, Paithani, Gujarati seedha pallu, Kanjeevaram box pleats, and royal Banarasi silhouettes.',
+    highlights: ['Invisible safety-pin craft', 'Shola Mukut & Mundavalya setup', 'Silhouette symmetry check'],
+    image: STUDIO_IMAGES.gujarati,
+    imageClass: 'object-top',
+  },
+  {
+    id: 'family-bridesmaids',
+    index: '08',
+    name: 'Mothers, Sisters & Bridesmaids',
+    category: 'Senior Team Styling',
+    duration: '75–90 Minutes',
+    investment: 'Group Rate',
+    description:
+      'Dedicated senior makeup artists and hairstylists trained in Aurelia Atelier’s soft-glam ethos so mothers, sisters, and close family feel radiant and timeless alongside the bride.',
+    highlights: ['Age-graceful mature skin prep', 'Coordinated event timelines', 'Simultaneous multi-artist team'],
+    image: STUDIO_IMAGES.receptionGlam,
+    imageClass: 'object-center',
   },
 ];
 
 export type PortfolioCategory =
   | 'All'
-  | 'Traditional'
-  | 'Modern'
-  | 'Reception'
-  | 'Engagement'
-  | 'Party'
-  | 'Editorial';
+  | 'Maharashtrian'
+  | 'North Indian'
+  | 'South Indian'
+  | 'Gujarati'
+  | 'Punjabi'
+  | 'Bengali'
+  | 'Reception';
 
 export const PORTFOLIO_CATEGORIES: PortfolioCategory[] = [
   'All',
-  'Traditional',
-  'Modern',
+  'Maharashtrian',
+  'North Indian',
+  'South Indian',
+  'Gujarati',
+  'Punjabi',
+  'Bengali',
   'Reception',
-  'Engagement',
-  'Party',
-  'Editorial',
 ];
 
 export interface PortfolioItem {
@@ -227,257 +519,313 @@ export interface PortfolioItem {
 
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
-    id: 'p1',
-    title: 'Ivory Temple Gold',
-    client: 'Meera Kapoor',
-    category: 'Traditional',
+    id: 'p-mh',
+    title: 'Paithani & Pearl Mundavalya',
+    client: 'Sayali Joshi',
+    category: 'Maharashtrian',
+    location: 'Laxmi Vilas Lawns, Pune',
+    year: '2026',
+    aspect: 'tall',
+    image: STUDIO_IMAGES.maharashtrian,
+    imageClass: 'object-top',
+    finish: 'Luminous Muhurat Satin',
+    description:
+      'Emerald-gold Nauvari Paithani paired with pearl Mundavalya, crisp chandrakor bindi, classic pearl Nath, and dense fresh mogra gajra.',
+    palette: ['Paithani Emerald', 'Pearl Ivory', 'Rosewood Satin'],
+  },
+  {
+    id: 'p-ni',
+    title: 'Royal Crimson Zardozi',
+    client: 'Naina Malhotra',
+    category: 'North Indian',
     location: 'Taj Lake Palace, Udaipur',
     year: '2026',
-    aspect: 'tall',
-    image: STUDIO_IMAGES.traditionalBridal,
+    aspect: 'portrait',
+    image: STUDIO_IMAGES.northIndian,
     imageClass: 'object-top',
-    finish: 'Satin Velvet HD',
+    finish: 'Velvet HD Bridal',
     description:
-      'Antique gold lid wash, whisper-soft espresso wing liner, and muted rosewood lips complementing heirloom temple gold jewelry and a sheer champagne organza veil.',
-    palette: ['Antique Gold', 'Espresso Silk', 'Dusty Rosewood'],
+      'Deep maroon embroidered velvet lehenga framed by heirloom Kundan-emerald Polki sets, warm bronze smokey lids, and soft crimson-rose lips.',
+    palette: ['Royal Maroon', 'Burnished Bronze', 'Kundan Gold'],
   },
   {
-    id: 'p2',
-    title: 'Glass Skin Chignon',
-    client: 'Rhea Varma',
-    category: 'Editorial',
-    location: 'Paris Couture Lookbook',
+    id: 'p-si',
+    title: 'Temple Gold Kanjeevaram',
+    client: 'Kavya Subramanian',
+    category: 'South Indian',
+    location: 'ITC Grand Chola, Chennai',
+    year: '2026',
+    aspect: 'tall',
+    image: STUDIO_IMAGES.southIndian,
+    imageClass: 'object-top',
+    finish: 'Humidity-Locked Satin',
+    description:
+      'Antique matte gold Lakshmi jewellery harmonized with sheer ivory-gold silk, expressive espresso liner, and breathable coastal-ready skin.',
+    palette: ['Antique Gold', 'Ivory Silk', 'Muted Mauve'],
+  },
+  {
+    id: 'p-pj',
+    title: 'Blush Chooda & Kalire',
+    client: 'Harleen Gill',
+    category: 'Punjabi',
+    location: 'Taj Chandigarh',
     year: '2026',
     aspect: 'portrait',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center',
-    finish: 'Luminous Dewy Skin',
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-top',
+    finish: 'Glass-Satin Airbrush',
     description:
-      'Sculpted bone structure bathed in diffused champagne strobe shimmer, feathered editorial brows, and a cashmere-nude glossed lip.',
-    palette: ['Champagne Frost', 'Warm Taupe', 'Cashmere Nude'],
+      'Soft rose-maroon couture lehenga complemented by classic crimson-ivory Chooda, cascading gold Kalire, and glowing Polki radiance.',
+    palette: ['Blush Rose', 'Crimson Wine', 'Champagne Gold'],
   },
   {
-    id: 'p3',
-    title: 'Golden Hour Silk',
-    client: 'Sophia Laurent',
-    category: 'Engagement',
-    location: 'Villa Balbiano, Lake Como',
+    id: 'p-gj',
+    title: 'Heritage Panetar Grace',
+    client: 'Devanshi Shah',
+    category: 'Gujarati',
+    location: 'House of MG, Ahmedabad',
+    year: '2026',
+    aspect: 'portrait',
+    image: STUDIO_IMAGES.gujarati,
+    imageClass: 'object-top',
+    finish: 'Soft-Focus Natural Glow',
+    description:
+      'Ivory and crimson Panetar Gharchola draped in authentic seedha pallu style, finished with Kundan-pearl layers and terracotta-rose lips.',
+    palette: ['Panetar Ivory', 'Sindoor Red', 'Warm Terracotta'],
+  },
+  {
+    id: 'p-bg',
+    title: 'Shola Mukut & Alta',
+    client: 'Sohini Chatterjee',
+    category: 'Bengali',
+    location: 'Rajbari Bawali, Kolkata',
+    year: '2025',
+    aspect: 'tall',
+    image: STUDIO_IMAGES.bengali,
+    imageClass: 'object-top',
+    finish: 'Golden-Ivory Velvet',
+    description:
+      'Iconic crimson-and-gold Banarasi silk topped with an intricately carved white Shola Mukut, fine chandana kolka motifs, and classic kohl eyes.',
+    palette: ['Banarasi Red', 'Shola White', 'Heritage Gold'],
+  },
+  {
+    id: 'p-hero',
+    title: 'Palace Twilight Bride',
+    client: 'Meera Rathore',
+    category: 'North Indian',
+    location: 'Rambagh Palace, Jaipur',
     year: '2026',
     aspect: 'wide',
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[78%_20%]',
-    finish: 'Second-Skin Airbrush',
+    image: STUDIO_IMAGES.heroIndian,
+    imageClass: 'object-[74%_20%]',
+    finish: 'Candlelight Airbrush Couture',
     description:
-      'Weightless airbrush veil tuned for late-afternoon Mediterranean light, luminous apricot-nude blush, and softly pinned romantic waves.',
-    palette: ['Warm Apricot', 'Ivory Pearl', 'Sienna Bronze'],
+      'Deep wine velvet lehenga with antique gold zardozi, statement Polki choker, delicate pearl nath, and warm golden-hour radiance.',
+    palette: ['Deep Wine', 'Champagne Zardozi', 'Warm Sand'],
   },
   {
-    id: 'p4',
-    title: 'Soft Hollywood Waves',
+    id: 'p-rec',
+    title: 'Modern Reception Waves',
     client: 'Anjali Menon',
-    category: 'Modern',
+    category: 'Reception',
     location: 'Four Seasons, Mumbai',
-    year: '2025',
-    aspect: 'tall',
+    year: '2026',
+    aspect: 'square',
     image: STUDIO_IMAGES.afterGlam,
     imageClass: 'object-top',
-    finish: 'HD Velvet Luminous',
+    finish: 'Evening HD Luminous',
     description:
-      'Flawless color-corrected complexion without masking natural texture, framed by champagne-smokey eyes, natural wispy lashes, and loose sculpted waves.',
-    palette: ['Rose Quartz', 'Toasted Almond', 'Soft Ivory'],
-  },
-  {
-    id: 'p5',
-    title: 'Monochrome Atelier Study',
-    client: 'Campaign Issue IX',
-    category: 'Editorial',
-    location: 'Mumbai Studio',
-    year: '2025',
-    aspect: 'square',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center grayscale contrast-[1.12]',
-    finish: 'Sculptural Light & Shadow',
-    description:
-      'Editorial contour study designed solely around texture contrast — satin cheekbones, luminous brow ridges, and feathered natural lashes.',
-    palette: ['Onyx Charcoal', 'Silver Pearl', 'Velvet Mist'],
-  },
-  {
-    id: 'p6',
-    title: 'Candlelight Reception',
-    client: 'Nandini Singhania',
-    category: 'Reception',
-    location: 'Burj Al Arab, Dubai',
-    year: '2025',
-    aspect: 'portrait',
-    image: STUDIO_IMAGES.traditionalBridal,
-    imageClass: 'object-[50%_22%] brightness-[0.95] contrast-[1.05] saturate-[0.88]',
-    finish: 'Ballroom Glow Airbrush',
-    description:
-      'Richly diffused golden-bronze eye depth calibrated for warm chandelier lighting, paired with velvety terracotta-rose lips.',
-    palette: ['Burnished Bronze', 'Warm Sand', 'Muted Mauve'],
-  },
-  {
-    id: 'p7',
-    title: 'Champagne Soirée',
-    client: 'Tara Deshpande',
-    category: 'Party',
-    location: 'The Oberoi, New Delhi',
-    year: '2025',
-    aspect: 'square',
-    image: STUDIO_IMAGES.afterGlam,
-    imageClass: 'object-[50%_22%] brightness-[1.02] saturate-[0.92]',
-    finish: 'Effortless Satin',
-    description:
-      'Elevated cocktail glamour featuring soft brown kohl smudging, lifted cheekbones, and effortless nude-pink hydration.',
-    palette: ['Soft Petal', 'Cocoa Kohl', 'Nude Balm'],
-  },
-  {
-    id: 'p8',
-    title: 'Silk Veil Minimalism',
-    client: 'Elena Rossi',
-    category: 'Modern',
-    location: 'Amalfi Coast, Italy',
-    year: '2025',
-    aspect: 'wide',
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[75%_16%] brightness-[1.03] saturate-[0.92]',
-    finish: 'Translucent Glow',
-    description:
-      'Modern minimalist bride look celebrating freckles and skin breathability, accented with delicate champagne lid luster.',
-    palette: ['Sandstone', 'Sheer Champagne', 'Blush Veil'],
+      'Transitioning from ceremony to grand ballroom with sculpted Hollywood waves, luminous champagne lids, and velvety rose-nude lips.',
+    palette: ['Champagne Pearl', 'Soft Rose', 'Espresso Smoke'],
   },
 ];
 
-export interface SignatureLook {
+export interface BridalPackage {
   id: string;
-  number: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  finish: string;
+  tier: string;
+  name: string;
   idealFor: string;
-  image: string;
-  imageClass?: string;
-  swatches: { name: string; hex: string }[];
+  duration: string;
+  pricingNote: string;
+  featured?: boolean;
+  includes: string[];
 }
 
-export const SIGNATURE_LOOKS: SignatureLook[] = [
+export const BRIDAL_PACKAGES: BridalPackage[] = [
   {
-    id: 'royal-ivory',
-    number: 'Look 01',
-    title: 'The Heritage Ivory Bride',
-    subtitle: 'Traditional ceremonies · Temple gold · Sheer organza veils',
-    description:
-      'Crafted to honor heirloom craftsmanship while keeping the complexion effortlessly luminous. Soft espresso smoke adds timeless depth without overpowering expressive eyes, anchored by antique-gold highlights and a plush dusty-rose lip.',
-    finish: 'Satin Velvet HD with soft micro-luminosity',
-    idealFor: 'Daytime pheras, palace weddings, and ivory-gold bridal ensembles',
-    image: STUDIO_IMAGES.traditionalBridal,
-    imageClass: 'object-top',
-    swatches: [
-      { name: 'Champagne Gold', hex: '#D4B483' },
-      { name: 'Dusty Rose', hex: '#B98C88' },
-      { name: 'Warm Espresso', hex: '#4A362C' },
-      { name: 'Ivory Pearl', hex: '#F3EDE3' },
+    id: 'essential-muhurat',
+    tier: 'Tier 01',
+    name: 'The Muhurat Signature',
+    idealFor: 'Intimate single-ceremony Indian brides',
+    duration: '1 Primary Event',
+    pricingNote: 'Custom Proposal',
+    includes: [
+      'Luxury skin barrier & cryo-soothing hydration prep',
+      'Signature HD or Airbrush Bridal Makeup by Ananya',
+      'Regional hairstyling, fresh mogra gajra or extensions blend',
+      'Authentic saree, Nauvari, Panetar or dupatta draping',
+      'Jewellery setting, Mundavalya / Mukut / veil pinning',
+      'Curated mini touch-up kit for the wedding mandap',
     ],
   },
   {
-    id: 'luminous-editorial',
-    number: 'Look 02',
-    title: 'The Sculpted Glass-Skin Bride',
-    subtitle: 'Modern minimalism · Couture receptions · Editorial portraits',
-    description:
-      'Our most requested international look. Inspired by Parisian runway beauty, skin is prepped for forty minutes with cryo-soothing hydration so foundation disappears into the dermis, letting light bounce naturally from cheekbones, lids, and brow arches.',
-    finish: 'High-clarity translucent dewy airbrush',
-    idealFor: 'Modern white gowns, sleek chignons, and evening black-tie receptions',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center',
-    swatches: [
-      { name: 'Liquid Pearl', hex: '#EDE2D3' },
-      { name: 'Cashmere Nude', hex: '#C69D88' },
-      { name: 'Raw Taupe', hex: '#8F7B6C' },
-      { name: 'Silk Bronze', hex: '#A57B5B' },
+    id: 'royal-suite',
+    tier: 'Tier 02 · Most Requested',
+    name: 'The Royal Bridal Suite',
+    idealFor: 'Ceremony + Reception or Sangeet celebrations',
+    duration: '2–3 Wedding Functions',
+    pricingNote: 'Bespoke Quote',
+    featured: true,
+    includes: [
+      'Dedicated private bridal consultation & skin timeline guide',
+      'In-studio bridal makeup trial at Mumbai or Pune atelier',
+      'Distinct curated looks for Sangeet / Engagement, Pheras & Reception',
+      'Full regional draping, chandrakor / kolka artistry & floral styling',
+      'Dedicated on-site assistant for dupatta & veil changes',
+      'Priority WhatsApp concierge through the wedding weekend',
     ],
   },
   {
-    id: 'velvet-romance',
-    number: 'Look 03',
-    title: 'The Timeless Soft-Glam Bride',
-    subtitle: 'Destination weddings · Soft waves · Golden hour vows',
-    description:
-      'An ultra-photogenic harmony of neutral champagne lids, fluttery individual lashes, and diffused rosy warmth. Designed specifically to feel weightless through twelve-hour celebrations and look timeless decades from now.',
-    finish: 'Breathable soft-focus cream-to-powder veil',
-    idealFor: 'Engagement soirées, vineyard weddings, and sunlit outdoor portraits',
-    image: STUDIO_IMAGES.afterGlam,
-    imageClass: 'object-top',
-    swatches: [
-      { name: 'Rose Nude', hex: '#C9968E' },
-      { name: 'Almond Matte', hex: '#B58D70' },
-      { name: 'Champagne Dust', hex: '#E3CAA8' },
-      { name: 'Deep Umber', hex: '#3B2D26' },
+    id: 'destination-trousseau',
+    tier: 'Tier 03',
+    name: 'The Destination Trousseau',
+    idealFor: 'Multi-day heritage & palace weddings worldwide',
+    duration: 'Full 3-Day Celebration',
+    pricingNote: 'By Consultation',
+    includes: [
+      'Complete styling for Haldi, Mehendi, Sangeet, Wedding & Reception',
+      'Lead artist + senior team for mothers, sisters & bridesmaids',
+      'Seamless outdoor, humid-coastal & ballroom lighting calibration',
+      'Custom lookbooks aligned with every designer outfit swatch',
+      'Dedicated touch-up artist on standby through pheras & portraits',
+      'Transparent domestic & international travel coordination',
     ],
   },
 ];
+
+export interface TechniqueItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export const PROFESSIONAL_TECHNIQUES: TechniqueItem[] = [
+  {
+    number: '01',
+    title: 'Indian Undertone Calibration',
+    description:
+      'Custom micro-blending for golden, olive, wheatish, and deep melanin-rich complexions — zero greyness, zero chalky flashback.',
+  },
+  {
+    number: '02',
+    title: 'Climate & Tear-Proof Layering',
+    description:
+      'Engineered to hold through sacred havan warmth, coastal humidity, emotional vidai tears, and 16-hour celebration schedules.',
+  },
+  {
+    number: '03',
+    title: 'Skin-First Prep Ritual',
+    description:
+      '40 minutes of soothing lymphatic massage, pH-balanced hydration, and silicone-light priming so makeup merges like second skin.',
+  },
+  {
+    number: '04',
+    title: 'Flash & Cinema Lens Testing',
+    description:
+      'Every complexion, shimmer grain, and brow edge is calibrated under both warm mandap light and 4K candid photography flash.',
+  },
+];
+
+export const LUXURY_BRAND_HOUSES = [
+  'Giorgio Armani Beauty',
+  'Charlotte Tilbury',
+  'NARS Cosmetics',
+  'Dior Backstage',
+  'Bobbi Brown',
+  'MAC Studio',
+  'Temptu Pro Airbrush',
+  'Huda Beauty',
+  'Laura Mercier',
+  'YSL Beauty',
+] as const;
 
 export interface TestimonialItem {
   id: string;
   name: string;
-  role: string;
+  tradition: string;
   venue: string;
   date: string;
   quote: string;
-  service: string;
   image: string;
   imageClass?: string;
 }
 
 export const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 't1',
-    name: 'Meera Kapoor',
-    role: 'Bride',
-    venue: 'Taj Lake Palace, Udaipur',
+    id: 't-mh',
+    name: 'Sayali Joshi',
+    tradition: 'Maharashtrian Bride',
+    venue: 'Pune',
     date: 'November 2026',
-    service: 'Bridal & Reception Makeup',
     quote:
-      'Ananya has an extraordinary gift for restraint. I walked out feeling unmistakably like myself — only quieter, calmer, and more radiant than I had ever imagined. From morning sunlight through the final midnight song, my skin never creased or felt heavy.',
-    image: STUDIO_IMAGES.traditionalBridal,
+      'Finding an artist who truly understands the grace of a Nauvari Paithani, delicate Mundavalya placement, and a sharp yet natural chandrakor bindi is rare. My morning muhurat glow felt effortless, calm, and unmistakably Marathi.',
+    image: STUDIO_IMAGES.maharashtrian,
     imageClass: 'object-top',
   },
   {
-    id: 't2',
-    name: 'Sophia Laurent',
-    role: 'Bride',
-    venue: 'Villa Balbiano, Lake Como',
+    id: 't-ni',
+    name: 'Naina Malhotra',
+    tradition: 'North Indian Bride',
+    venue: 'Taj Lake Palace, Udaipur',
+    date: 'October 2026',
+    quote:
+      'My crimson velvet lehenga and heirloom Polki choker needed quiet strength, never heavy frosting. Ananya delivered luminous skin that stayed spotless through outdoor pheras, happy tears, and midnight dancing.',
+    image: STUDIO_IMAGES.northIndian,
+    imageClass: 'object-top',
+  },
+  {
+    id: 't-si',
+    name: 'Kavya Subramanian',
+    tradition: 'South Indian Bride',
+    venue: 'Chennai',
     date: 'September 2026',
-    service: 'Airbrush Bridal & Styling',
     quote:
-      'Having worked with artists in Paris and Milan, I was genuinely moved by Aurelia Atelier’s calm precision. The skin prep felt like a luxury facial, and every photograph from our golden-hour ceremony looks like an editorial magazine spread.',
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[78%_18%]',
-  },
-  {
-    id: 't3',
-    name: 'Anjali Menon',
-    role: 'Bride',
-    venue: 'Four Seasons Hotel, Mumbai',
-    date: 'February 2026',
-    service: 'HD Bridal Makeup & Hair',
-    quote:
-      'My biggest fear was looking overdone or masked under layers of product. Seeing my natural redness gently calmed while keeping real skin luminosity brought tears to my mother’s eyes. Our entire bridal morning felt serene and unrushed.',
-    image: STUDIO_IMAGES.afterGlam,
+      'Chennai humidity usually destroys bridal bases within hours, yet my airbrush finish looked freshly laid through the entire muhurtham and reception. My Kanjeevaram pleats and temple jewellery felt completely secure all day.',
+    image: STUDIO_IMAGES.southIndian,
     imageClass: 'object-top',
   },
   {
-    id: 't4',
-    name: 'Rhea Varma',
-    role: 'Creative Director & Bride',
-    venue: 'Jumeirah Bay, Dubai',
-    date: 'January 2026',
-    service: 'Editorial Reception Glam',
+    id: 't-pj',
+    name: 'Harleen Gill',
+    tradition: 'Punjabi Bride',
+    venue: 'Chandigarh',
+    date: 'August 2026',
     quote:
-      'Their understanding of lighting, undertone, and hair geometry is unmatched. Every veil pin, lip shade, and highlight placement was thoughtfully composed around my couture lehenga and diamond choker.',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center',
+      'From my sun-kissed Haldi tint to the chandelier glamour of my Sangeet and blush-maroon Anand Karaj look, every single transition felt cohesive, joyful, and deeply flattering to my natural skin tone.',
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-top',
+  },
+  {
+    id: 't-bg',
+    name: 'Sohini Chatterjee',
+    tradition: 'Bengali Bride',
+    venue: 'Kolkata',
+    date: 'February 2026',
+    quote:
+      'Her fine-brush chandana kolka work and calm precision with my Shola Mukut moved my entire family. My kohl-lined eyes looked timeless and luminous against my mother’s red Banarasi saree.',
+    image: STUDIO_IMAGES.bengali,
+    imageClass: 'object-top',
+  },
+  {
+    id: 't-gj',
+    name: 'Devanshi Shah',
+    tradition: 'Gujarati Bride',
+    venue: 'Ahmedabad',
+    date: 'January 2026',
+    quote:
+      'Ananya draped my ivory-and-crimson Panetar Gharchola with such delicacy and gave me a warm sunlit base that looked completely natural in every family portrait and candid reel.',
+    image: STUDIO_IMAGES.gujarati,
+    imageClass: 'object-top',
   },
 ];
 
@@ -491,130 +839,140 @@ export interface FaqItem {
 export const FAQS: FaqItem[] = [
   {
     id: 'f1',
-    category: 'Bookings',
-    question: 'How do I reserve Aurelia Atelier for my wedding dates?',
+    category: 'Regional Styling',
+    question: 'Are regional drapes and traditional ornaments included?',
     answer:
-      'Submit your event date, venue, and desired services via our WhatsApp enquiry form below. Once availability is confirmed, we share a bespoke proposal covering styling timelines, senior team requirements, and studio policies. Dates are exclusively blocked upon receipt of the retainer agreement.',
+      'Yes. We specialize in authentic regional bridal finishing including Maharashtrian Nauvari & Paithani pleats, Mundavalya, chandrakor bindi, South Indian Kanjeevaram draping & mogra jadai, Gujarati seedha pallu, Punjabi Chooda/Kalire balancing, and Bengali Shola Mukut & chandana kolka art.',
   },
   {
     id: 'f2',
-    category: 'Timeline',
-    question: 'How far in advance should I book my bridal makeup?',
+    category: 'Advance Booking',
+    question: 'How far in advance should I book for peak Indian wedding muhurats?',
     answer:
-      'We accept a curated number of brides each month to guarantee undivided attention. For peak wedding season (October to March) and international destination celebrations, we recommend booking 6 to 10 months in advance. Intimate ceremonies may be accommodated on shorter notice based on calendar openings.',
+      'Auspicious wedding dates between October and March fill quickly. We recommend securing your bridal slot 6 to 10 months in advance, especially for multi-day destination weddings or morning muhurat timings.',
   },
   {
     id: 'f3',
-    category: 'Trials',
-    question: 'Are bridal makeup trials available before the wedding?',
+    category: 'Makeup Trials',
+    question: 'Do you offer pre-wedding bridal trials?',
     answer:
-      'Yes. Private 2.5-hour bridal consultations and trials are conducted at our Mumbai flagship atelier. During your session, we analyze your skin barrier, test HD versus airbrush textures under daylight and warm flash, and map out eye, brow, and lip tones tailored to your outfit swatches.',
+      'Yes. Private 2.5-hour trials are hosted by appointment at our Mumbai and Pune suites. We test undertone calibration, HD versus airbrush longevity, eye depth, and lip harmony under daylight and warm flash alongside photos of your outfit and jewellery.',
   },
   {
     id: 'f4',
-    category: 'Travel',
-    question: 'Do you travel globally for destination weddings?',
+    category: 'Destination Weddings',
+    question: 'Do you travel across India and internationally for weddings?',
     answer:
-      'We regularly travel across Udaipur, Jaipur, Goa, Dubai, Abu Dhabi, Lake Como, London, and Bali. Outstation quotes transparently detail artist fees, return business-class or flexible travel logistics, and hotel accommodation adjacent to the bridal suite.',
+      'Absolutely. Our team travels regularly to Udaipur, Jaipur, Goa, Pune, Delhi, Ahmedabad, Chandigarh, Kolkata, Chennai, and Dubai. Travel and suite accommodation near the bridal room are transparently outlined in your custom proposal.',
   },
   {
     id: 'f5',
-    category: 'Packages',
-    question: 'What is included in a complete bridal makeup package?',
+    category: 'Family Bookings',
+    question: 'Can your team handle mothers, sisters, and bridesmaids too?',
     answer:
-      'Every bridal booking includes luxury international skincare prep (featuring cryo-soothing hydration), customized HD or airbrush complexion work, artisanal false lashes, coordinated editorial hairstyling, couture draping and veil pinning, and a personalized mini touch-up kit for your celebration.',
+      'Yes. Our senior associate artists and hairstylists accompany Ananya to style mothers, sisters, and bridesmaids in cohesive, soft-glam looks — ensuring everyone is ready calmly on time before family portraits.',
   },
   {
     id: 'f6',
-    category: 'Policies',
-    question: 'What are your payment and cancellation policies?',
+    category: 'Retainer & Policy',
+    question: 'What are your payment and date-change policies?',
     answer:
-      'A 40% non-refundable booking retainer secures your wedding date exclusively. The remaining 60% balance is due 14 days prior to the first event. In the rare event of a date change, retainers may be transferred once within 12 months subject to artist availability.',
+      'A 40% non-refundable retainer blocks your wedding dates exclusively in our calendar. The remaining 60% balance is due 14 days prior to your first wedding function. Postponed dates may be rescheduled once within 12 months subject to availability.',
   },
 ];
 
 export const INSTAGRAM_POSTS = [
   {
     id: 'ig1',
-    image: STUDIO_IMAGES.traditionalBridal,
+    image: STUDIO_IMAGES.maharashtrian,
     imageClass: 'object-top',
-    caption: 'Quiet radiance in heirloom ivory and antique temple gold.',
-    tag: 'Udaipur Bride',
+    caption: 'Paithani emerald, pearl Mundavalya & morning muhurat radiance.',
+    tag: 'Maharashtrian Bride',
   },
   {
     id: 'ig2',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center',
-    caption: 'Glass-skin alchemy sculpted solely with soft champagne light.',
-    tag: 'Editorial Close-Up',
+    image: STUDIO_IMAGES.northIndian,
+    imageClass: 'object-top',
+    caption: 'Crimson velvet zardozi & heirloom Polki in Udaipur.',
+    tag: 'North Indian Bride',
   },
   {
     id: 'ig3',
-    image: STUDIO_IMAGES.artistPortrait,
+    image: STUDIO_IMAGES.southIndian,
     imageClass: 'object-top',
-    caption: 'Inside the Bandra atelier — mornings begin with calm and fine sable.',
-    tag: 'Behind the Chair',
+    caption: 'Sacred temple gold & luminous Kanjeevaram grace.',
+    tag: 'South Indian Bride',
   },
   {
     id: 'ig4',
-    image: STUDIO_IMAGES.afterGlam,
+    image: STUDIO_IMAGES.gujarati,
     imageClass: 'object-top',
-    caption: 'Soft-focus HD velvet and loose sculpted waves.',
-    tag: 'Bridal Transformation',
+    caption: 'Ivory-and-crimson Panetar Gharchola heritage drape.',
+    tag: 'Gujarati Bride',
   },
   {
     id: 'ig5',
-    image: STUDIO_IMAGES.heroBridal,
-    imageClass: 'object-[78%_18%]',
-    caption: 'Mediterranean dusk vows in sheer ivory silk.',
-    tag: 'Lake Como',
+    image: STUDIO_IMAGES.punjabi,
+    imageClass: 'object-top',
+    caption: 'Crimson Chooda, cascading Kalire & candlelit blush couture.',
+    tag: 'Punjabi Bride',
   },
   {
     id: 'ig6',
-    image: STUDIO_IMAGES.modernEditorial,
-    imageClass: 'object-center grayscale contrast-[1.1]',
-    caption: 'When beauty reduces to shadow, texture, and stillness.',
-    tag: 'Monochrome Study',
+    image: STUDIO_IMAGES.bengali,
+    imageClass: 'object-top',
+    caption: 'Shola Mukut, chandana kolka & red-gold Banarasi poetry.',
+    tag: 'Bengali Bride',
   },
 ];
 
-export const EVENT_TYPES = [
-  'Bridal Ceremony',
-  'Wedding Reception',
+export const BOOKING_CATEGORIES = [
+  'Maharashtrian Bridal Makeup',
+  'North Indian Bridal Makeup',
+  'South Indian Bridal Makeup',
+  'Gujarati Bridal Makeup',
+  'Punjabi Bridal Makeup',
+  'Bengali Bridal Makeup',
+  'Other Indian Regional Tradition',
+] as const;
+
+export const BOOKING_FUNCTIONS = [
+  'Wedding Ceremony (Muhurat / Pheras)',
   'Engagement / Ring Ceremony',
-  'Pre-Wedding / Sangeet / Mehendi',
-  'Destination Wedding (Multi-Event)',
-  'Party / Black-Tie Gala',
-  'Fashion / Editorial Shoot',
+  'Haldi Ceremony',
+  'Mehendi Function',
+  'Sangeet / Cocktail Night',
+  'Wedding Reception',
+  'Multi-Event Bridal Trousseau',
 ] as const;
 
 export const LIGHTING_MODES = [
   {
-    id: 'daylight',
-    label: 'Natural Daylight',
+    id: 'muhurat',
+    label: 'Morning Muhurat',
     filter: 'brightness(1.02) contrast(1.0) saturate(1.0)',
     tint: 'bg-transparent',
-    note: 'Neutral 5600K morning studio balance showing true skin clarity.',
+    note: 'Neutral 5600K morning daylight revealing pure, skin-like clarity.',
   },
   {
-    id: 'golden',
-    label: 'Golden Hour',
-    filter: 'brightness(1.04) contrast(1.03) saturate(1.08) sepia(0.1)',
+    id: 'mandap',
+    label: 'Golden Hour Pheras',
+    filter: 'brightness(1.04) contrast(1.03) saturate(1.08) sepia(0.09)',
     tint: 'bg-amber-200/12',
-    note: 'Warm sunset radiance amplifying bronze and champagne highlights.',
+    note: 'Warm sunset light harmonizing bronze lids and antique gold jewellery.',
   },
   {
-    id: 'candlelight',
-    label: 'Candlelight Ballroom',
-    filter: 'brightness(0.92) contrast(1.1) saturate(1.05) sepia(0.16)',
-    tint: 'bg-orange-900/14',
-    note: 'Intimate evening warmth highlighting eye depth and satin lip sheen.',
+    id: 'ballroom',
+    label: 'Reception Ballroom',
+    filter: 'brightness(0.93) contrast(1.09) saturate(1.04) sepia(0.14)',
+    tint: 'bg-[#4A141E]/12',
+    note: 'Warm chandelier ambience highlighting cheek sculpture and satin lips.',
   },
   {
     id: 'flash',
-    label: 'Evening Flash',
-    filter: 'brightness(1.06) contrast(1.08) saturate(0.96)',
-    tint: 'bg-white/6',
-    note: '4K & strobe flash test verifying zero flashback or heavy sheen.',
+    label: 'Wedding Flash',
+    filter: 'brightness(1.05) contrast(1.07) saturate(0.97)',
+    tint: 'bg-white/5',
+    note: 'Candid strobe test confirming zero greyness or chalky flashback.',
   },
 ] as const;

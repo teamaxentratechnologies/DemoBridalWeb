@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react';
 import { About } from './components/About';
 import { BeforeAfter } from './components/BeforeAfter';
 import { BookingSection } from './components/BookingSection';
+import { BridalPackages } from './components/BridalPackages';
 import { ContactSection } from './components/ContactSection';
 import { CustomCursor } from './components/CustomCursor';
 import { FaqSection } from './components/FaqSection';
@@ -13,23 +14,30 @@ import { MarqueeDivider } from './components/MarqueeDivider';
 import { Navbar } from './components/Navbar';
 import { Portfolio } from './components/Portfolio';
 import { Preloader } from './components/Preloader';
+import { RegionalBridalLooks } from './components/RegionalBridalLooks';
 import { Services } from './components/Services';
-import { SignatureLooks } from './components/SignatureLooks';
 import { Testimonials } from './components/Testimonials';
+import { WeddingFunctions } from './components/WeddingFunctions';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
-  const [preselectedService, setPreselectedService] = useState('');
+  const [preselectedCategory, setPreselectedCategory] = useState('');
+  const [preselectedFunction, setPreselectedFunction] = useState('');
   const [preselectedNote, setPreselectedNote] = useState('');
 
   const handlePreloaderComplete = useCallback(() => {
     setHeroReady(true);
   }, []);
 
-  const scrollToBooking = (service?: string, note?: string) => {
-    if (service) setPreselectedService(service);
-    if (note) setPreselectedNote(note);
+  const scrollToBooking = (options?: {
+    category?: string;
+    fn?: string;
+    note?: string;
+  }) => {
+    if (options?.category) setPreselectedCategory(options.category);
+    if (options?.fn) setPreselectedFunction(options.fn);
+    if (options?.note) setPreselectedNote(options.note);
     const el = document.getElementById('booking');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -38,7 +46,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#FAF7F2] text-[#1A1816]">
+      <div className="relative min-h-screen bg-[#FBF7F0] text-[#231712]">
         <Preloader onComplete={handlePreloaderComplete} />
         <CustomCursor />
         <Navbar />
@@ -47,36 +55,54 @@ export default function App() {
           <Hero ready={heroReady} />
 
           <MarqueeDivider
-            tone="light"
+            tone="maroon"
             items={[
-              'Bridal Couture',
-              'HD Skin Artistry',
-              'Airbrush Perfection',
-              'Editorial Hairstyling',
-              'Destination Weddings',
+              'Maharashtrian Paithani',
+              'North Indian Royal',
+              'South Indian Kanjeevaram',
+              'Gujarati Panetar',
+              'Punjabi Chooda & Kalire',
+              'Bengali Shola Mukut',
             ]}
           />
 
           <About />
 
+          <RegionalBridalLooks
+            onEnquireCategory={(categoryName, note) =>
+              scrollToBooking({ category: categoryName, note })
+            }
+          />
+
+          <WeddingFunctions
+            onEnquireFunction={(functionLabel) =>
+              scrollToBooking({ fn: functionLabel, note: `${functionLabel} Makeup` })
+            }
+          />
+
           <Services
-            onSelectService={(serviceName) => scrollToBooking(serviceName)}
+            onSelectService={(serviceName) => scrollToBooking({ note: serviceName })}
           />
 
           <Portfolio
-            onBookLook={(lookLabel) => scrollToBooking(undefined, lookLabel)}
-          />
-
-          <SignatureLooks
-            onBookLook={(lookTitle) => scrollToBooking(undefined, lookTitle)}
+            onBookLook={(categoryHint, lookLabel) =>
+              scrollToBooking({ category: categoryHint, note: lookLabel })
+            }
           />
 
           <BeforeAfter />
 
+          <BridalPackages
+            onSelectPackage={(packageName) =>
+              scrollToBooking({ note: `Package: ${packageName}` })
+            }
+          />
+
           <Testimonials />
 
           <BookingSection
-            preselectedService={preselectedService}
+            preselectedCategory={preselectedCategory}
+            preselectedFunction={preselectedFunction}
             preselectedNote={preselectedNote}
           />
 
